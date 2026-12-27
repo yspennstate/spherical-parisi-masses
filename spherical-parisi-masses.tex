@@ -1,0 +1,426 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable,array,graphicx,caption}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\usepackage{mathtools}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\captionsetup{hypcap=false,font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+
+\newcommand{\D}{\mathcal D}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\pos}[1]{\left(#1\right)_{+}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\J}{\mathcal J}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\atdef}[1]{\phantomsection\label{d:#1}}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{3em}
+\title{Prescribing the atom masses of spherical spin glasses}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+At positive temperature we construct a spherical mixed spin glass with any prescribed ordered list of $k+1$ positive Parisi masses using $k$ even interaction orders. On a product of $k$ spheres, quartic interactions suffice. A double contact near the endpoint accounts for one new mass at a time.
+\end{abstract}
+\section{Introduction}\label{sec:s1}
+Can one prescribe the mass of each level of symmetry breaking? For spherical models the limit of the free energy is given by the Crisanti--Sommers formula \cite{CS}, proved for even mixed models by Talagrand \cite{T06}. Talagrand \cite{T00} also showed that mixed $p$-spin models can have arbitrarily many levels of symmetry breaking, without fixing their masses. Aronow and Lopatto \cite{AL} obtain every finite depth for Ising spins by adding, one at a time, an interaction of large even order. Zhou \cite{Z} studies the spherical problem at zero temperature. Here we prescribe the entire vector of masses at a fixed positive temperature. Our scalar construction takes up the step of adding a high order: in the spherical model it creates one double contact, and we adjust both its scale and the lower coefficients. The second construction separates the jumps among species before coupling them.
+\section{The prescriptions}\label{sec:s2}
+\label{s:scalar}
+\leavevmode\phantomsection\label{def:r0}%
+Let $\sigma,\tau$ lie on the sphere of radius $\sqrt N$ in $\R^N$, with uniform probability measure $\omega_N$. The Hamiltonian $H_N$ is a centered Gaussian field with
+\[
+ R(\sigma,\tau)=N^{-1}\sigma\cdot\tau,\qquad
+ \E H_N(\sigma)H_N(\tau)=N\xi(R(\sigma,\tau)),\qquad
+ \xi(x)=\sum_{p\in\mathcal P} a_p x^p .
+\]
+\leavevmode\phantomsection\label{def:r3}%
+Here $\mathcal P$ consists of positive even integers and $a_p>0$. We use finite sums or series converging absolutely on a neighborhood of $[-1,1]$. There is no external field. At temperature $u=1/\beta>0$ write
+\[
+ p_N(u)=N^{-1}\E\log\int \exp(H_N(\sigma)/u)\dd\omega_N(\sigma),
+ \qquad p(u)=\lim_{N\to\infty}p_N(u).
+\]
+Here $p$ without a temperature argument denotes an interaction order.
+
+\leavevmode\phantomsection\label{def:r4}%
+We use the spherical Parisi measure $\mu$, the minimizing probability in the Crisanti--Sommers formula \eqref{eq:cs}. In our examples its support consists of
+$0=q_0<q_1<\cdots<q_j<1$. We call this exact $j$-step replica symmetry breaking ($j$-RSB), or depth $j$, with depth zero denoting replica symmetry. Write $\delta_x$ for a unit mass at $x$.
+
+\begin{theorem}[Prescribed masses]\label{th:mass}
+\leavevmode\phantomsection\label{def:r6}%
+Let $k\ge1$ and let $w_0,\ldots,w_k>0$ sum to one. There are $k$ distinct even orders at least four and positive coefficients such that at $u=1$
+\[
+                     \mu=\sum_{i=0}^k w_i\delta_{q_i},
+            \qquad 0=q_0<q_1<\cdots<q_k<1 .
+\]
+
+\end{theorem}
+\leavevmode\phantomsection\label{def:r7}%
+For a candidate law put
+\[
+ F(x)=\mu([0,x]),\qquad d(x)=\int_x^1 F(y)\dd y,\qquad D=d/u,
+ \qquad H_D(x)=\int_0^x\frac{x-y}{D(y)^2}\dd y .
+\]
+\leavevmode\phantomsection\label{def:r8}%
+The function
+\begin{equation}\label{eq:W}
+             W(x)=H_D(x)-\xi(x),\qquad W''=D^{-2}-\xi''
+\end{equation}
+certifies optimality if it is nonnegative on $[0,1)$ and vanishes on the support. We call its zeros contacts. A certificate is strict if the contacts are precisely the support points and $W''$ is positive at each of them. Contact at zero is automatic since $W(0)=W'(0)=0$. The difficulty lies in controlling the sign between successive contacts.
+
+\leavevmode\phantomsection\label{def:r9}%
+Take $k$ species of sizes $N_i$ with $\sum_i N_i=N$ and $N_i/N\to\lambda_i>0$. Each species has its own sphere of radius $\sqrt{N_i}$. Use the product of the uniform probabilities and covariance $N\xi(x)$, where
+\[
+ x_i=N_i^{-1}\sigma^{(i)}\cdot\tau^{(i)},\qquad
+ \bar x=\sum_i\lambda_i x_i,\qquad \one=(1,\ldots,1).
+\]
+\leavevmode\phantomsection\label{def:r10}%
+The multi-species Parisi law $\pi$ is the law of the overlap vector along a minimizing path, as specified in Section~\ref{s:joint}. Its support is a chain, meaning that any two points are comparable in the coordinatewise order. Depth counts the number of support points minus one. With $\mathbf0$ denoting the origin, simultaneous depth $k$ means that all $k$ successive increases from $\mathbf0$ are strict in every coordinate.
+
+
+\begin{theorem}[Coupled quartics]\label{th:quartic}
+\leavevmode\phantomsection\label{def:r11}%
+For any positive species proportions summing to one, any masses as in Theorem~\ref{th:mass} and every sufficiently small $\epsilon>0$, one can choose $a_i>0$ so that
+\begin{equation}\label{eq:quartic}
+ \xi_\epsilon(x)=\sum_{i=1}^k\lambda_i a_i x_i^4+\epsilon G(x),
+ \qquad G(x)=\sum_{i=1}^k(x_i+\bar x)^4
+\end{equation}
+has simultaneous depth $k$ at $u=1$, with ordered masses $w_0,\ldots,w_k$. Every entry of the symmetric quartic tensor is positive. Simultaneous depth $k$ holds in an open neighborhood in the space of quartic coefficients.
+\end{theorem}
+\section{The variational test}\label{sec:s3}
+
+We use the extensive normalization of Bates and Sohn \cite[(1.7), Theorem~1.3]{Free}, together with the equality of variational infima in \cite[Theorem~2.2]{BS}. Thus the covariance in the Hamiltonian is $N$ times the covariance function per spin. In the latter reference we use the functional (2.3) with $\xi$ replaced by $\xi/u^2$. The hypotheses are positive limiting proportions, exponentially summable interaction coefficients and a positive semidefinite Hessian on the nonnegative cube. In the scalar case they follow from the assumptions in Section~\ref{s:scalar}. For the product case we verify them in Section~\ref{s:joint}.
+
+
+To match the two formulas, identify their covariance polynomials per spin. Equations (1.13)--(1.15) of \cite{Free} give the zero-field functional of \cite[(1.8)]{BS}, with the same constraints, species derivatives $\lambda_i^{-1}\partial_i\xi$ and correction $x\cdot\nabla\xi-\xi$.
+\leavevmode\phantomsection\label{def:r12}%
+For a monomial $C_\alpha x^\alpha$ of total degree $p$ the variance weight per ordered species tuple of multiplicities $\alpha=(\alpha_i)$ in \cite[(1.8)]{Free} is
+\[
+       \frac{C_\alpha}{\binom p\alpha\prod_i\lambda_i^{\alpha_i}},
+ \qquad \binom p\alpha=\frac{p!}{\prod_i\alpha_i!}.
+\]
+This weight includes the square of the field amplitude. Summation over the tuples recovers the prescribed coefficient. The temperature multiplier is applied separately.
+
+
+\leavevmode\phantomsection\label{def:r13}%
+The finite-size polynomial $\xi_N$ in \cite[(1.7)]{Free} includes the proportions $N_i/N$ in place of $\lambda_i$. To realize a prescribed polynomial $\xi$, absorb the positive limiting proportions into its tensor coefficients. Then $\|\xi_N-\xi\|_\infty\to0$ on the signed cube. Interpolating independent fields with weights $\sqrt t,\sqrt{1-t}$, $0<t<1$, and integrating by parts in the Gaussian variables gives the pressure derivative
+\[
+ \frac{1}{2u^2}\E\left\langle
+  (\xi_N-\xi)(\one)-(\xi_N-\xi)(R)\right\rangle_t .
+\]
+Here $R$ is the vector of replica overlaps and the subscript denotes the interpolated Gibbs probability. The bound $\|\xi_N-\xi\|_\infty/u^2$ proves equality of limits. Also the Gaussian variance bound for the normalized log partition function is $\xi_N(\one)/(Nu^2)$, since the gradient is an average of field coefficient vectors of norm $\sqrt{N\xi_N(\one)}$ divided by $Nu$. Thus the almost sure formula gives the same limit for expected pressures, by concentration about their deterministic means.
+
+
+\leavevmode\phantomsection\label{def:r14}%
+On a single sphere the formula \cite{CS,T06} reads
+\begin{equation}\label{eq:cs}
+ 2p(u)=\inf_\mu \J_u(\mu),\qquad
+ \J_u(\mu)=\int_0^1\left(\frac1{d(x)}-\frac1{1-x}\right)\dd x
+ +\frac{\xi(1)-\int\xi\dd\mu}{u^2}.
+\end{equation}
+The domain is the probabilities on $[0,1]$ supported in $[0,q_*]$ for some $q_*<1$. Indeed $d(x)=1-x$ above $q_*$, so subtracting $1/(1-x)$ up to $q_*$ gives the logarithmic boundary term in \cite[(2.3)]{BS}. The energy follows from integrating $F\xi'$.
+
+\leavevmode\phantomsection\label{def:r15}%
+For a competitor $\nu$ denote the corresponding tail by $d_\nu$. With $s_+=\max(s,0)$,
+\[
+ d(y)=1-y-\int(x-y)_+\dd\mu(x),\qquad
+ \frac1b-\frac1a+\frac{b-a}{a^2}=\frac{(b-a)^2}{a^2 b}
+ \quad(a,b>0).
+\]
+Apply the identity with $a=d$, $b=d_\nu$ and integrate the linear term using the first formula. Since the tails coincide beyond a common cutoff and are bounded below up to it, Fubini's theorem gives
+\begin{equation}\label{eq:gap}
+ \J_u(\nu)-\J_u(\mu)=u^{-2}\int W\dd(\nu-\mu)
+       +\int_0^1\frac{(d_\nu-d)^2}{d^2d_\nu}\dd y .
+\end{equation}
+Under the certificate condition both terms are nonnegative. Equality forces equality of the continuous tails, hence equality of the right-continuous distribution functions by right differentiation. This proves sufficiency and uniqueness even in the presence of extra contacts.
+\section{Adding one contact}\label{sec:s4}
+\leavevmode\phantomsection\label{def:r16}%
+Fix a polynomial $\psi$ and a probability $\mu_0$ with finitely many positive masses including one at zero. Its last atom lies below $r<1$. Let $d_0$ be its integrated distribution function. We allow the coefficients, positive atom positions and masses to vary over a compact neighborhood preserving these conditions and the ordering of the atoms.
+
+
+
+\leavevmode\phantomsection\label{def:r17}%
+For an even integer $P$ larger than the old orders introduce
+\begin{equation}\label{eq:insert}
+ L=\log P,\quad h=\frac{t}{PL},\quad z=1-uh,\quad
+ \xi(x)=\psi(x)+ALx^P,\quad D(x)=b d_0(x)+(1-ub)h\quad (x\le z).
+\end{equation}
+Here $b,t,A$ range in compact subintervals of $(0,\infty)$ and $u$ in a bounded closed interval starting at zero. On $[r,z]$ we have $D=h+b(z-x)$. For $u>0$ set $D=(1-x)/u$ above $z$. When $ub\le1$ this is the scaled tail of
+\begin{equation}\label{eq:mix}
+                          ub\,\mu_0+(1-ub)\delta_z .
+\end{equation}
+For $ub>1$ we use only the equations for $D$, which remains positive up to $z$.
+
+\begin{lemma}\label{lem:scale}
+On compact subintervals of $[0,1)$ the function $W$ tends in $C^2$ to $b^{-2}H_{d_0}-\psi$. Its values and slopes at the old atoms converge in $C^1$ in the parameters. Uniformly in the same sense,
+\begin{equation}\label{eq:top}
+ \frac{W(z)}{L}\longrightarrow b^{-2}-A,\qquad
+ \frac{W'(z)}{PL}\longrightarrow (bt)^{-1}-A .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Away from one the tails have a uniform lower bound and every fixed derivative of $Lx^P$ tends uniformly to zero. Splitting the integrals at the ordered atoms gives smooth expressions for contact values and slopes, with denominators bounded away from zero.
+\leavevmode\phantomsection\label{def:r19}%
+For the endpoint, put $D_r=h+b(z-r)$. The contributions of $[r,z]$ to $H_D(z)$ and $H_D'(z)$ are respectively
+\[
+ b^{-2}\left(\log(D_r/h)+h/D_r-1\right),\qquad
+ b^{-1}(1/h-1/D_r).
+\]
+The integrals over $[0,r]$, the old polynomial and their first parameter derivatives are bounded. Now $\log(D_r/h)=L+\log L-\log t+\log D_r$, with $D_r$ bounded away from zero. Both $z^P$ and $z^{P-1}$ tend to one with first derivatives in $u,t$ of order $O(1/L)$. Substitution proves \eqref{eq:top}, including one-sided derivatives at $u=0$.
+\end{proof}
+
+\begin{lemma}[Sign near the endpoint]\label{lem:tail}
+\leavevmode\phantomsection\label{def:r20}%
+Choose $B\in(r,1)$ sufficiently close to one and then $P$ sufficiently large. If $W(B)>0$ and $W(z)=W'(z)=0$, the only zero on $[B,1)$ is $z$ and $W''(z)>0$. For $u=0$ include $1=z$ in the interval. In both cases $W$ is positive elsewhere on the indicated interval.
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{def:r21}%
+Put $S=H_D-\psi$. To the left of $z$, on $[B,z]$, the affine tail gives
+\[
+ S'=(bD)^{-1}+O(1),\quad S''=D^{-2}+O(1),\quad
+ S'''=2bD^{-3}+O(1).
+\]
+The constants are uniform since the integration starts with a bounded contribution below $r$. By choosing $B$ and then $P$ we make $D$ uniformly small here. Thus $S',S''>0$ and
+\[
+              S'''S'-(S'')^2=D^{-4}(1+O(D))>0 .
+\]
+It follows that $xS''/S'$ increases strictly. Consequently the logarithmic derivative of $S'/x^{P-1}$ has the sign of a strictly increasing function, $xS''/S'-(P-1)$. The ratio can meet the horizontal line $ALP$ at most twice.
+
+At $B$ we have $W'>0$ for large $P$. At $z$ we have $W'=0$ and
+\[
+ W''(z)\ge h^{-2}-\|\psi''\|_\infty-ALP^2>0
+\]
+since $h^{-2}=P^2L^2/t^2$. Hence $W'$ is negative just to the left of $z$. It has exactly one zero before $z$ on this interval, a change from positive to negative. The endpoint values now give the sign. For $u>0$ we have $D\le h$ above $z$, so the same curvature bound applies throughout $[z,1)$.
+\end{proof}
+
+\paragraph{Uniform continuation.}
+We use the following elementary consequence of the implicit function theorem. Near a compact family of zeros with invertible square Jacobians, systems converging in $C^1$ have unique nearby zeros converging in $C^1$ in any additional parameters. Indeed, for each limiting zero subtract the perturbed system multiplied by the inverse limiting Jacobian from the identity map. On a small closed ball the derivative norm is at most $1/2$ and the center moves less than half the radius. Compactness gives a uniform choice by boundedness of the inverses and uniform continuity of the limiting derivatives. The fixed points agree on overlapping local continuations by uniqueness. Implicit differentiation gives convergence of their derivatives. At endpoints the split integrals extend as smooth expressions locally, irrespective of whether the formal parameters still describe a probability.
+
+\begin{proof}[Proof of Theorem~\ref{th:mass}]
+We prove in addition that the $2k$ equations $W(q_i)=W'(q_i)=0$, $1\le i\le k$, have invertible Jacobian in the positive positions and coefficients at fixed masses, and that the certificate is strict. The empty case has $\xi=0$, $\mu=\delta_0$ and $W=-x-\log(1-x)$.
+
+Set $b=1-w_k$ and apply the preceding case to the masses $w_i/b$ for $i<k$. In \eqref{eq:insert} start $\psi$ at the resulting polynomial divided by $b^2$ and take $u=1$. The lower equations in the limit are the preceding equations multiplied by $b^{-2}$ after the invertible coefficient change $\psi\mapsto b^2\psi$. They are independent of $A,t$. The upper equations \eqref{eq:top} have solution $A=b^{-2}$, $t=b$ and determinant $1/(bt^2)$ in $(A,t)$. They are independent of the old positions and coefficients. The full limiting Jacobian is therefore invertible.
+
+For every sufficiently large even $P$ continuation gives an ordered solution with positive coefficients. The rescalings of the equations, the last position and the last coefficient are invertible at finite $P$. Choose $B$ as in Lemma~\ref{lem:tail}. On $[0,B]$ the limiting certificate has positive curvature near its zeros and a positive minimum outside small neighborhoods of them. Lemma~\ref{lem:scale} preserves these estimates, and the exact equations place a double zero in each neighborhood. Lemma~\ref{lem:tail} completes the certificate. Equation~\eqref{eq:mix} gives the required masses, with $1-q_k\sim b/(P\log P)$ in this last insertion.
+\end{proof}
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(312,66)
+\put(10,28){\rule{292pt}{.4pt}}
+\put(10,22){\rule{.4pt}{12pt}}\put(6,8){0}
+\put(34,28){\makebox(0,0){$\bullet$}}\put(26,40){$q_1$}
+\put(125,28){\makebox(0,0){$\bullet$}}\put(118,40){$q_2$}
+\put(265,28){\makebox(0,0){$\bullet$}}\put(258,40){$q_3$}
+\put(135,7){$-\log_{10}(1-q)$}
+\end{picture}
+\caption{Contact positions on a logarithmic scale for four equal masses. Solving the six value and slope equations at orders $4,4000,10^9$ gives gaps $0.10832$, $2.505\cdot10^{-5}$ and $6.526\cdot10^{-11}$. The figure illustrates the scale separation only.}
+\end{figure}
+\section{Coupling the species}\label{sec:s5}
+\label{s:joint}
+\subsection{The variational problem on the cube}
+\leavevmode\phantomsection\label{def:r22}%
+The coefficients in \eqref{eq:quartic} are strictly positive for all quartic monomials. Write $l_i(x)=x_i+\bar x$. The rows of $I+\one\lambda^\top$ defining these forms span $\R^k$, since a vector in the kernel must be constant and the matrix doubles constant vectors. At each $x\ge\mathbf0$ other than the origin all $l_i(x)>0$. Thus
+\[
+       \nabla^2G(x)=12\sum_i l_i(x)^2\nabla l_i\nabla l_i^\top
+\]
+is positive definite there, even on coordinate faces. The diagonal quartics have nonnegative Hessian. This proves both convexity and the strict hypothesis (H3$'$) of \cite[Theorem~2.2]{BS}, which identifies the minimizing pairs in the two formulas. 
+
+
+\leavevmode\phantomsection\label{def:r23}%
+An admissible pair consists of a probability $\zeta$ on $[0,1]$ and a coordinatewise nondecreasing path $\Phi$ in the cube with $\sum_i\lambda_i\Phi^i(q)=q$. In particular each coordinate is $1/\lambda_i$-Lipschitz and runs from zero to one. We impose the cutoff of \cite[(2.1)]{BS}, so that $\zeta([0,q_*])=1$ and $\Phi^i(q_*)<1$ for every $i$.
+\leavevmode\phantomsection\label{def:r24}%
+Put $\pi=\Phi_\#\zeta$ and let $d_i$ be the tail $d$ of marginal $i$. 
+\leavevmode\phantomsection\label{def:r25}%
+For $Q$ of law $\zeta$, the path integral in that formula is
+\begin{align*}
+ \Delta^i(q)&=\int_q^1 \zeta([0,t])(\Phi^i)'(t)\dd t\\
+ &=\E[1-\max(\Phi^i(q),\Phi^i(Q))]=d_i(\Phi^i(q)).
+\end{align*}
+The middle equality follows by integrating from $\max(q,Q)$. Changing variables in the entropy integral up to $q_*$ is legitimate even across constant intervals, by applying the chain rule to a primitive of $1/d_i$. The terminal term $\log\Delta^i(q_*)=\log(1-\Phi^i(q_*))$ supplies the subtracted integral. Integrating the derivative of $\xi\circ\Phi$ from $Q$ to one gives the energy.
+\leavevmode\phantomsection\label{def:r26}%
+Therefore twice the objective at unit temperature is
+\begin{equation}\label{eq:joint}
+ \J(\pi)=\sum_i\lambda_i\int_0^1
+       \left(\frac1{d_i(y)}-\frac1{1-y}\right)\dd y
+       +\xi(\one)-\int\xi\dd\pi .
+\end{equation}
+Conversely, any law on a compact chain below the top faces is of this form. The continuous map $x\mapsto\bar x$ is injective there. Its inverse on the compact image gives the path after adjoining $\mathbf0,\one$ and interpolating linearly over the complementary intervals. The pushforward by $x\mapsto\bar x$ gives $\zeta$.
+
+
+We may minimize \eqref{eq:joint} over all joint laws supported away from the top faces. Indeed, taking all marginal quantiles of the same uniform variable gives an ordered law and maximizes the expectation of every monomial simultaneously, as in \cite[Lemma~8.2]{CIM}. To see this, express each nonnegative factor as the integral of its upper level indicators. The probability of an intersection is at most the smallest of the probabilities, and for upper intervals of the same variable equality holds. The entropy depends only on the marginals. Further, all minimizers have the same marginals. Otherwise their average would strictly improve the objective by strict convexity of $1/d_i$ in the affine tails, which determine the marginals. The ordered minimizer is unique, since on a chain the lower coordinate events are nested and their intersection probability is determined by the marginals.
+
+
+\leavevmode\phantomsection\label{def:r27}%
+For clarity we prove existence with a uniform cutoff. Choose $R_*<1$ so close to one that
+\[
+ \lambda_i R_* /(1-R_*)>\sup_{x\in[0,1]^k}|\partial_i\xi(x)|
+\]
+for all $i$ throughout a fixed compact parameter neighborhood. Minimize first on the compact space of laws on $[0,R_*]^k$. Weak convergence gives uniform convergence of the tails by the equicontinuous hinge formula. They are at least $1-R_*$ up to $R_*$ and equal $1-y$ above, proving continuity.
+\leavevmode\phantomsection\label{def:r28}%
+Define the potential of a minimizing law by
+\[
+                         V_\pi(x)=\sum_i\lambda_i H_{d_i}(x_i)-\xi(x).
+\]
+Mixing with a point mass at $x$ gives first variation $V_\pi(x)-\int V_\pi\dd\pi$ by the computation of \eqref{eq:gap}. Thus the support consists of global minima on the box. For $x_i\ge R_*$ the inequality $d_i(y)\le1-y$ gives
+$\partial_i V_\pi(x)\ge\lambda_i x_i/(1-x_i)-\partial_i\xi(x)>0$.
+Consequently the minima lie strictly below the upper faces of the box and are global on $[0,1)^k$. The sum of the marginal remainders in \eqref{eq:gap} proves optimality against the whole domain.
+
+
+\subsection{The two scalar minima}
+
+\leavevmode\phantomsection\label{def:r29}%
+For $0<m<1$ let $\rho$ be the root above two of
+\begin{equation}\label{eq:rho}
+ \log(1+\rho)-\frac{\rho}{1+\rho}-\frac{\rho^2}{4(1+\rho)}=0 .
+\end{equation}
+The left side starts at zero, has derivative $\rho(2-\rho)/(4(1+\rho)^2)$ and tends to $-\infty$, proving existence and uniqueness there.
+\leavevmode\phantomsection\label{def:r30}%
+Set
+\[
+ q=q(m)=\frac{\rho}{m+\rho},\quad d_*=1-q+mq,\qquad
+ a(m)=\frac1{4q^2(1-q)d_*}.
+\]
+For $\mu=m\delta_0+(1-m)\delta_q$ and $\xi(x)=a(m)x^4$ at unit temperature, $d=d_*-mx$ up to $q$. In particular
+\[
+ H_d(q)=m^{-2}\big[\log(1+\rho)-\rho/(1+\rho)\big],\qquad
+ W'(x)=x\left[\frac1{d_*(d_*-mx)}-4a(m)x^2\right]\quad(0<x\le q).
+\]
+Equation~\eqref{eq:rho} and $mq/(1-q)=\rho$ give $W(q)=W'(q)=0$. The function $x^2(d_*-mx)$ rises and then falls, with maximum at $2d_*/(3m)<q$ since $\rho>2$. It takes its value at $q$ just once earlier on the increasing part. Thus $W$ rises and then falls to zero. Its curvature at zero is $d_*^{-2}$. For $x\ge q>1/2$ we have $12a(m)x^2(1-x)^2\le3/(1+\rho)<1$, giving positive curvature on $[q,1)$. This proves strictness.
+
+
+\subsection{Counting and calibrating the atoms}
+\begin{proof}[Proof of Theorem~\ref{th:quartic}]
+
+\leavevmode\phantomsection\label{def:r31}%
+Let $m_i^*=\sum_{\ell=0}^{i-1}w_\ell$ and vary $m=(m_i)$ in a small closed box about $m^*$ contained in $0<m_1<\cdots<m_k<1$. Set $a_i=a(m_i)$ and $q_i=q(m_i)$, now indexed by species. At $\epsilon=0$ the objective separates. Its ordered minimizer has the $k+1$ successive corners
+\[
+              (q_1,\ldots,q_j,0,\ldots,0),\qquad 0\le j\le k ,
+\]
+by taking common quantiles. The potential, however, has all $2^k$ choices of coordinates in $\{0,q_i\}$ as minima. At each the Hessian is positive diagonal.
+
+Suppose parameters tend to a decoupled point of the box. The ordered minimizers converge weakly to the corresponding ordered minimizer by the common cutoff, continuity and uniqueness. Ordered support is closed under weak convergence because two incomparable support points have incomparable neighborhoods, each of which would eventually have positive mass. Moreover the potentials converge in $C^2$ on the cutoff box by uniform convergence of the marginal tails and $H_{d_i}''=d_i^{-2}$.
+
+Choose disjoint convex neighborhoods of the corners, each a product of low or high intervals separated in each coordinate. On their closures the limiting Hessian is positive definite if they are sufficiently small. Outside their relative interiors the limiting potential has a strictly positive gap above its minimum. Both properties persist. Each neighborhood therefore contains at most one global minimum. Along an ordered support the sets of high coordinates form an inclusion chain. Distinct visited neighborhoods require strictly increasing sets, so there are at most $k+1$. Each of the original $k+1$ chain neighborhoods must be visited by weak convergence and the positive limiting masses. This proves the exact count, uniformly on the mass box by applying the argument to a convergent subsequence of any proposed exceptions. The first point remains $\mathbf0$, since it is stationary and strict convexity there excludes another minimum.
+
+For $\epsilon>0$ each nonzero minimum is interior. On a lower face away from $\mathbf0$ the corresponding derivative of $V_\pi$ is negative, and the upper faces were excluded. At all support points, including the origin,
+\[
+                   \lambda_i H_{d_i}'(x_i)=\partial_i\xi_\epsilon(x).
+\]
+For distinct comparable points the right side increases strictly in every component, since the forms $l_i$ have positive coefficients. No coordinate can stay fixed. The count argument applies also to sufficiently small further quartic perturbations, since it applies to every sequence of admissible tensors approaching the compact decoupled family. At each positive coupling strict positivity of the entries and positive definiteness on the nonnegative unit sphere are open conditions. Homogeneity extends the latter to every nonzero point of the cube. Positivity of all entries still gives the strict increase of the partial derivatives, by the terms $x_i x_j^3$ and $x_i^4$.
+
+\leavevmode\phantomsection\label{def:r32}%
+Finally let $M_i(m,\epsilon)$ be the mass for which coordinate $i$ is below a fixed threshold strictly between zero and the least $q_i$ over the box and species. For sufficiently small coupling this separates the low and high intervals, uniformly by compactness. Thus $M_i$ is the cumulative mass before step $i$. Weak continuity of the ordered minimizer gives continuity of $M=(M_i)$ and uniform convergence $M(m,\epsilon)\to m$. On a closed sup-norm box centered at $m^*$, the map
+\[
+                         m\longmapsto m^*+m-M(m,\epsilon)
+\]
+takes the box into itself once the uniform error is smaller than its radius. Brouwer's fixed point theorem gives $M=m^*$ and hence exactly the prescribed masses.
+\end{proof}
+\section{Open problems}\label{sec:s6}
+How large must the largest order be for equal masses? Can one keep the orders fixed as the prescribed vector ranges over a compact subset of the open simplex? Which mass vectors can be realized with fewer than $k$ species using only quartic interactions?
+
+\clearpage\section*{Code and data availability}
+\par\begingroup\raggedright The source of this paper and the program \texttt{code/check.py} are at \url{https://github.com/yspennstate/spherical-parisi-masses}. No data set is used. The accompanying script \texttt{code/check.py} checks the scalar contact equations and the coupled quartic example. The proofs do not depend on it. The method of Math Brain is described, with worked examples, at \url{https://github.com/yspennstate/math-brain-public}~\cite{MathBrainRepo,Atlas}.\par\endgroup
+\section*{Acknowledgments and funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Competing interests}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\clearpage
+\section*{\Large Declaration of generative AI and AI-assisted technologies}
+OpenAI Codex contributed the mathematical arguments, the first draft and the final text. Claude (Anthropic) checked the added references and wrote the comparison with earlier work. The arguments rest on the variational formula of Crisanti and Sommers, on theorems of Talagrand and of Bates and Sohn, and on the step of adding a high order used by Aronow and Lopatto. The proofs have no formal certification.
+
+The author set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{CS} A. Crisanti and H.-J. Sommers. The spherical $p$-spin interaction spin glass model: the statics. \emph{Z. Phys. B} \textbf{87} (1992), 341--354. \doi{10.1007/BF01309287}.
+\bibitem{T00} M. Talagrand. Multiple levels of symmetry breaking. \emph{Probab. Theory Related Fields} \textbf{117} (2000), 449--466. \doi{10.1007/s004400000070}.
+\bibitem{T06} M. Talagrand. Free energy of the spherical mean field model. \emph{Probab. Theory Related Fields} \textbf{134} (2006), 339--382. \doi{10.1007/s00440-005-0433-8}.
+\bibitem{AL} P. M. Aronow and P. Lopatto. Replica symmetry breaking at arbitrary depth. \arx{2609.05317}.
+\bibitem{Z} Y. Zhou. The spherical mixed $p$-spin glass at zero temperature. \arx{2303.04943}.
+\bibitem{BS} E. Bates and Y. Sohn.
+\href{https://doi.org/10.1007/s00220-022-04421-x}{Crisanti--Sommers formula and simultaneous symmetry breaking in multi-species spherical spin glasses}.
+\emph{Commun. Math. Phys.} \textbf{394} (2022), 1101--1152.
+\href{https://arxiv.org/abs/2109.14791}{arXiv:2109.14791}.
+
+\bibitem{Free} E. Bates and Y. Sohn.
+\href{https://doi.org/10.1214/22-EJP780}{Free energy in multi-species mixed $p$-spin spherical models}.
+\emph{Electron. J. Probab.} \textbf{27} (2022), no.~52, 1--75.
+\href{https://arxiv.org/abs/2109.14790}{arXiv:2109.14790}.
+
+\bibitem{CIM} H.-B. Chen, V. Issa and J.-C. Mourrat.
+\href{https://arxiv.org/abs/2612.07384}{The convex structure of the Crisanti--Sommers formula for multi-species spin glasses}.
+arXiv:2612.07384 (2026).
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{Atlas} Y. Shmalo, \emph{Math Brain research atlas}. \url{https://yspennstate.github.io/math-brain/}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\phantomsection\label{sec:notation}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.17}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.245\linewidth}>{\raggedright\arraybackslash}p{.505\linewidth}cc@{}}
+\toprule
+Symbol or convention & Meaning & Section & Definition\\
+\midrule
+\endhead
+$N,\sigma,\tau,\omega_N$ & Dimension, configurations and uniform law. & \mbox{\hyperref[sec:s2]{\S\ref*{sec:s2}}} & \mbox{\hyperref[def:r0]{p.~\pageref*{def:r0}}}\\[4pt]
+$R,H_N,\E$ & Overlap, Gaussian energy and expectation. & \mbox{\hyperref[sec:s2]{\S\ref*{sec:s2}}} & \mbox{\hyperref[def:r0]{p.~\pageref*{def:r0}}}\\[4pt]
+$\xi,\mathcal P,p,a_p$ & Covariance per spin, orders, index and weight. & \mbox{\hyperref[sec:s2]{\S\ref*{sec:s2}}} & \mbox{\hyperref[def:r0]{p.~\pageref*{def:r0}}}\\[4pt]
+$u,\beta,p_N,p(u)$ & Temperature, inverse temperature and pressures. & \mbox{\hyperref[sec:s2]{\S\ref*{sec:s2}}} & \mbox{\hyperref[def:r3]{p.~\pageref*{def:r3}}}\\[4pt]
+$\mu,q_i,q_0,\delta_x$ & Minimizer, contact locations and unit mass. & \mbox{\hyperref[sec:s2]{\S\ref*{sec:s2}}} & \mbox{\hyperref[def:r4]{p.~\pageref*{def:r4}}}\\[4pt]
+$j$ & Number of positive support points. & \mbox{\hyperref[sec:s2]{\S\ref*{sec:s2}}} & \mbox{\hyperref[def:r4]{p.~\pageref*{def:r4}}}\\[4pt]
+$k,w_i,w_0,w_k$ & Prescribed depth and ordered masses. & \mbox{\hyperref[sec:s2]{\S\ref*{sec:s2}}} & \mbox{\hyperref[def:r6]{p.~\pageref*{def:r6}}}\\[4pt]
+$F,d,D,H_D$ & Distribution, integrated tail, scaled tail and its potential. & \mbox{\hyperref[sec:s2]{\S\ref*{sec:s2}}} & \mbox{\hyperref[def:r7]{p.~\pageref*{def:r7}}}\\[4pt]
+$W$ & Certificate with contacts at its zeros. & \mbox{\hyperref[sec:s2]{\S\ref*{sec:s2}}} & \mbox{\hyperref[def:r8]{p.~\pageref*{def:r8}}}\\[4pt]
+$N_i,\lambda_i,x_i,\bar x,\one$ & Species sizes and weights, overlaps, mean and vector of ones. & \mbox{\hyperref[sec:s2]{\S\ref*{sec:s2}}} & \mbox{\hyperref[def:r9]{p.~\pageref*{def:r9}}}\\[4pt]
+$\pi,\mathbf0$ & Ordered overlap law and origin. & \mbox{\hyperref[sec:s2]{\S\ref*{sec:s2}}} & \mbox{\hyperref[def:r10]{p.~\pageref*{def:r10}}}\\[4pt]
+$\epsilon,G,\xi_\epsilon,a_i$ & Coupling, interaction, covariance and species weights. & \mbox{\hyperref[sec:s2]{\S\ref*{sec:s2}}} & \mbox{\hyperref[def:r11]{p.~\pageref*{def:r11}}}\\[4pt]
+$C_\alpha,\alpha$ & Monomial coefficient and multi-index. & \mbox{\hyperref[sec:s3]{\S\ref*{sec:s3}}} & \mbox{\hyperref[def:r12]{p.~\pageref*{def:r12}}}\\[4pt]
+$\xi_N,t$ & Finite covariance and interpolation parameter. & \mbox{\hyperref[sec:s3]{\S\ref*{sec:s3}}} & \mbox{\hyperref[def:r13]{p.~\pageref*{def:r13}}}\\[4pt]
+$\J_u$ & Scalar objective at temperature $u$. & \mbox{\hyperref[sec:s3]{\S\ref*{sec:s3}}} & \mbox{\hyperref[def:r14]{p.~\pageref*{def:r14}}}\\[4pt]
+$\nu,d_\nu$ & Competing probability and its integrated tail. & \mbox{\hyperref[sec:s3]{\S\ref*{sec:s3}}} & \mbox{\hyperref[def:r15]{p.~\pageref*{def:r15}}}\\[4pt]
+$\psi,\mu_0,d_0,r$ & Old covariance, law, tail and upper cutoff. & \mbox{\hyperref[sec:s4]{\S\ref*{sec:s4}}} & \mbox{\hyperref[def:r16]{p.~\pageref*{def:r16}}}\\[4pt]
+$P,L,h,z$ & New order, its logarithm, scale and contact. & \mbox{\hyperref[sec:s4]{\S\ref*{sec:s4}}} & \mbox{\hyperref[def:r17]{p.~\pageref*{def:r17}}}\\[4pt]
+$A,b,t$ & Amplitude, mass fraction at unit temperature and scale parameter. & \mbox{\hyperref[sec:s4]{\S\ref*{sec:s4}}} & \mbox{\hyperref[def:r17]{p.~\pageref*{def:r17}}}\\[4pt]
+$D_r$ & Scaled tail at the cutoff. & \mbox{\hyperref[sec:s4]{\S\ref*{sec:s4}}} & \mbox{\hyperref[def:r19]{p.~\pageref*{def:r19}}}\\[4pt]
+$B$ & Lower endpoint of the sign test. & \mbox{\hyperref[sec:s4]{\S\ref*{sec:s4}}} & \mbox{\hyperref[def:r20]{p.~\pageref*{def:r20}}}\\[4pt]
+$S$ & Potential without the new monomial. & \mbox{\hyperref[sec:s4]{\S\ref*{sec:s4}}} & \mbox{\hyperref[def:r21]{p.~\pageref*{def:r21}}}\\[4pt]
+$l_i,I,\lambda$ & Linear forms, identity and proportion vector. & \mbox{\hyperref[sec:s5]{\S\ref*{sec:s5}}} & \mbox{\hyperref[def:r22]{p.~\pageref*{def:r22}}}\\[4pt]
+$\zeta,\Phi,q_*$ & Path law, path and upper cutoff. & \mbox{\hyperref[sec:s5]{\S\ref*{sec:s5}}} & \mbox{\hyperref[def:r23]{p.~\pageref*{def:r23}}}\\[4pt]
+$d_i$ & Integrated tail of marginal $i$. & \mbox{\hyperref[sec:s5]{\S\ref*{sec:s5}}} & \mbox{\hyperref[def:r24]{p.~\pageref*{def:r24}}}\\[4pt]
+$Q,\Delta^i$ & Sampled parameter and integrated path. & \mbox{\hyperref[sec:s5]{\S\ref*{sec:s5}}} & \mbox{\hyperref[def:r25]{p.~\pageref*{def:r25}}}\\[4pt]
+$\J$ & Joint objective at unit temperature. & \mbox{\hyperref[sec:s5]{\S\ref*{sec:s5}}} & \mbox{\hyperref[def:r26]{p.~\pageref*{def:r26}}}\\[4pt]
+$R_*$ & Uniform cutoff for joint laws. & \mbox{\hyperref[sec:s5]{\S\ref*{sec:s5}}} & \mbox{\hyperref[def:r27]{p.~\pageref*{def:r27}}}\\[4pt]
+$V_\pi$ & First variation potential. & \mbox{\hyperref[sec:s5]{\S\ref*{sec:s5}}} & \mbox{\hyperref[def:r28]{p.~\pageref*{def:r28}}}\\[4pt]
+$m,\rho$ & Low mass and scalar root above two. & \mbox{\hyperref[sec:s5]{\S\ref*{sec:s5}}} & \mbox{\hyperref[def:r29]{p.~\pageref*{def:r29}}}\\[4pt]
+$q,d_*,a(m)$ & Jump, initial tail and coefficient. & \mbox{\hyperref[sec:s5]{\S\ref*{sec:s5}}} & \mbox{\hyperref[def:r30]{p.~\pageref*{def:r30}}}\\[4pt]
+$m_i^*,m_i$ & Target cumulative mass and input parameter. & \mbox{\hyperref[sec:s5]{\S\ref*{sec:s5}}} & \mbox{\hyperref[def:r31]{p.~\pageref*{def:r31}}}\\[4pt]
+$M_i$ & Resulting mass below the threshold for species $i$. & \mbox{\hyperref[sec:s5]{\S\ref*{sec:s5}}} & \mbox{\hyperref[def:r32]{p.~\pageref*{def:r32}}}\\[4pt]
+\bottomrule
+\end{longtable}
+\end{document}
